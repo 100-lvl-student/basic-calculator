@@ -24,8 +24,9 @@ namespace app::detail {
 
         OperandParseError parseOperand(const char *arg, int &op);
 
-        ParseError convertToLeftOperandParseError(OperandParseError err);
-        ParseError convertToRightOperandParseError(OperandParseError err);
+        ParseError convertToParseError(
+            OperandParseError err, bool is_lhs = true
+        );
 
         ParseError parseLeftOperand(const char *arg, int &op);
         ParseError parseRightOperand(const char *arg, int &op);
@@ -191,37 +192,8 @@ namespace app::detail {
             return None;
         }
 
-        ParseError convertToLeftOperandParseError(const OperandParseError err) {
-            using enum OperandParseError;
-
-            switch (err) {
-                case None:
-                    return ParseError::None;
-
-                case Missing:
-                    return ParseError::LeftOperandMissing;
-
-                case NoValue:
-                    return ParseError::LeftOperandNoValue;
-
-                case NotInteger:
-                    return ParseError::LeftOperandNotInteger;
-
-                case Underflow:
-                    return ParseError::LeftOperandUnderflow;
-
-                case Overflow:
-                    return ParseError::LeftOperandOverflow;
-
-                default:
-                    // NOLINTNEXTLINE(misc-static-assert)
-                    assert(("invalid conversion", false));
-
-                    return ParseError::None;
-            }
-        }
-
-        ParseError convertToRightOperandParseError(const OperandParseError err
+        ParseError convertToParseError(
+            const OperandParseError err, const bool is_lhs
         ) {
             using enum OperandParseError;
 
@@ -230,19 +202,24 @@ namespace app::detail {
                     return ParseError::None;
 
                 case Missing:
-                    return ParseError::RightOperandMissing;
+                    return is_lhs ? ParseError::LeftOperandMissing
+                                  : ParseError::RightOperandMissing;
 
                 case NoValue:
-                    return ParseError::RightOperandNoValue;
+                    return is_lhs ? ParseError::LeftOperandNoValue
+                                  : ParseError::RightOperandNoValue;
 
                 case NotInteger:
-                    return ParseError::RightOperandNotInteger;
+                    return is_lhs ? ParseError::LeftOperandNotInteger
+                                  : ParseError::RightOperandNotInteger;
 
                 case Underflow:
-                    return ParseError::RightOperandUnderflow;
+                    return is_lhs ? ParseError::LeftOperandUnderflow
+                                  : ParseError::RightOperandUnderflow;
 
                 case Overflow:
-                    return ParseError::RightOperandOverflow;
+                    return is_lhs ? ParseError::LeftOperandOverflow
+                                  : ParseError::RightOperandOverflow;
 
                 default:
                     // NOLINTNEXTLINE(misc-static-assert)
@@ -253,11 +230,11 @@ namespace app::detail {
         }
 
         ParseError parseLeftOperand(const char *const arg, int &op) {
-            return convertToLeftOperandParseError(parseOperand(arg, op));
+            return convertToParseError(parseOperand(arg, op));
         }
 
         ParseError parseRightOperand(const char *const arg, int &op) {
-            return convertToRightOperandParseError(parseOperand(arg, op));
+            return convertToParseError(parseOperand(arg, op), false);
         }
 
         ParseError parseOperation(const char *const arg, Operation &op) {
