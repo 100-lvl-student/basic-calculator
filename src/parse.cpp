@@ -174,7 +174,7 @@ namespace app::detail {
             char      *end; // NOLINT(cppcoreguidelines-init-variables)
             const auto long_op = strtol(arg, &end, 10);
 
-            if (end == arg) {
+            if (end == arg || *end != '\0') {
                 return NotInteger;
             }
 
