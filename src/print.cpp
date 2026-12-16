@@ -91,6 +91,18 @@ namespace app::detail {
 
             app_name
         );
+
+        fputs("\nExamples of use:\n", stdout);
+
+        constexpr const char *const examples[] = {
+            "\t%s --lhs 16 --rhs 49 --op '*'\n",
+            "\t%s --lhs 45 --rhs 7 --op ^\n",
+            "\t%s --lhs 8 --op !\n"
+        };
+
+        for (const auto *const example : examples) {
+            printf(example, app_name);
+        }
     }
 } // namespace app::detail
 
