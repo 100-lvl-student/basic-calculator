@@ -6,10 +6,7 @@
 
 namespace app::detail {
     CalculateError calculate(
-        const int       lhs,
-        const int       rhs,
-        const Operation op, /*NOLINT(readability-identifier-length)*/
-        int            &result
+        const int lhs, const int rhs, const Operation op, int &result
     ) {
         using enum Operation;
 

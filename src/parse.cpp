@@ -221,8 +221,7 @@ namespace app::detail {
             }
         }
 
-        ParseError convertToRightOperandParseError(
-            const OperandParseError err
+        ParseError convertToRightOperandParseError(const OperandParseError err
         ) {
             using enum OperandParseError;
 
