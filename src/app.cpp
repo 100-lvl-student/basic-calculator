@@ -17,7 +17,7 @@ namespace app::detail {
 
 namespace app {
     int run(int argc, char *const argv[]) {
-        detail::Task task;
+        detail::Task task{};
 
         detail::makeTask(argc, argv, task);
         detail::makeCalculate(task);
@@ -30,16 +30,17 @@ namespace app {
 namespace app::detail {
     namespace {
         void makeTask(const int argc, char *const argv[], Task &task) {
-            Args args;
+            task.app_name = argv[0];
+
+            Args args{};
             task.parse_err = parse(argc, argv, args);
-
-            task.lhs = args.lhs;
-            task.rhs = args.rhs;
-            task.op  = args.op;
-
             task.show_help = args.show_help;
 
-            task.app_name = argv[0];
+            if (task.parse_err == ParseError::None && !task.show_help) {
+                task.lhs = args.lhs;
+                task.rhs = args.rhs;
+                task.op  = args.op;
+            }
         }
 
         void makeCalculate(Task &task) {
