@@ -12,7 +12,7 @@ include(FetchContent)
 FetchContent_Declare(
     basic-math
     GIT_REPOSITORY https://github.com/100-lvl-student/basic-math
-    GIT_TAG d3b5331
+    GIT_TAG d54d4f0
 )
 
 FetchContent_MakeAvailable(basic-math)
